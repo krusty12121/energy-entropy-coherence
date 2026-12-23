@@ -2,7 +2,8 @@
 
 [繁體中文](README.zh-TW.md)
 
-Simulation code for the paper by Chun-Chih Chou. It implements the fourteen
+Simulation code for the paper by Chun-Chih Chou
+([preprint on Zenodo](https://doi.org/10.5281/zenodo.24143219)). It implements the fourteen
 relations of the formal model, reproduces the simulated figures (4, S1, S2), and
 checks the numbers in the calibration section. Figures 1–3 of the paper are
 conceptual drawings and are not generated here.
