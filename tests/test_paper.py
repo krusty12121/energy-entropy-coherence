@@ -88,7 +88,7 @@ class Calibration(unittest.TestCase):
     def test_relative_scale_keeps_the_original_calibration(self):
         for s in (0.3, 1.0, 1.3, 2.1):
             for rho in (0, 1, 2.5, 4):
-                original = 1 + 0.119 * s * rho  # the paper's k = 0.119, b = 1
+                original = 1 + 0.119 * s * rho  # as first posted: k = 0.119, b = 1
                 self.assertAlmostEqual(cal.crowding_multiplier(rho, s), original)
                 self.assertLessEqual(rel.mismatch_floor(s, rho), 1)
 
