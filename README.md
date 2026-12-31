@@ -99,13 +99,15 @@ the percentages:
   shortest review that works is 5 minutes at mismatch 0.1, or 14 minutes at
   mismatch 0.3.
 - **Relative prediction error:** prediction error is a relative value on 0–1.
-  Crowding data fix only the product k·b = 0.119. The paper splits it as k = 0.119
-  and b = 1, which gives an error of 4 at 4 persons/m². This code uses k = 1 and
-  b = 0.119, which keeps the error within 0–1 and gives the same multipliers (1.48
-  at that density). Setting k = 1 is a convention: full prediction error doubles
-  subjective time. The multipliers agree until the error reaches 1, at about 8.4
-  persons/m² for s = 1 or 6.5 for s = 1.3. Beyond that this code stays at 2, while
-  the paper's formula keeps rising.
+  Crowding data fix only the product k·b = 0.119. The paper and this code use k = 1
+  and b = 0.119, so in the calibration prediction error equals mismatch and can be
+  read directly on the 0–1 scale. Setting k = 1 is a convention: full prediction
+  error doubles subjective time. The paper as first posted used k = 0.119 and b = 1,
+  with prediction error proportional to mismatch. The product is the same, and so
+  are the multipliers (1.48 at 4 persons/m²).
+- **Upper limit:** prediction error reaches 1 at about 8.4 persons/m² for s = 1 or
+  6.5 for s = 1.3. Beyond that this code keeps the multiplier at 2, while the
+  formula 1 + k·s·b·ρ on its own keeps rising.
 - **Calibration versus dynamics:** the calibration sets prediction error equal to
   mismatch. The coherence equation, with its illustrative parameters, does not:
   at 4 persons/m² it settles at a multiplier of 1.14 (keeping up) or 1.84
