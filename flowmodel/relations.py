@@ -9,8 +9,9 @@ import math
 
 # Crowding data fix only the product k * b = 0.119 per (person/m^2). Prediction
 # error is a relative value on 0-1, so the product is split by convention: k = 1
-# means that full prediction error doubles subjective time. The paper
-# uses k = 0.119 and b = 1, which gives the same multipliers but lets PE exceed 1.
+# means that full prediction error doubles subjective time. The paper as
+# first posted used k = 0.119 and b = 1, with PE proportional to mismatch; the
+# multipliers are the same.
 K_DILATION = 1.0  # k: dilation at full prediction error (PE = 1)
 B_CROWDING = 0.119  # b: relative mismatch per (person/m^2)
 LEARNING_RATE = 0.46  # lambda: per exposure
